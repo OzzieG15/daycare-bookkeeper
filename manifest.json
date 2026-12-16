@@ -1,0 +1,16 @@
+{
+  "name": "Tia Nita's Daycare Bookkeeper",
+  "short_name": "Tia Nita's",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "image_44deaedc.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
