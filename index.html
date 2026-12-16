@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Tia Nita's" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="icon" type="image/jpeg" href="image_44deaedc.jpg" />
+  <link rel="apple-touch-icon" href="image_44deaedc.jpg" />
+  <title>Tia Nita's Daycare Bookkeeper</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    header {
+      background: var(--primary); color: #fff; padding: 12px 16px;
+      position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .header-brand { display: flex; align-items: center; gap: 10px; }
+    .header-brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(255,255,255,0.4); }
+    header h1 { margin: 0; font-size: 1.05rem; }
+    header select {
+      background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 6px; padding: 4px 8px; font-weight: 600;
+    }
+    header select option { color: #000; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 15px;
+      margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1rem; color: var(--primary-dark); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .stat-val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin: 10px 0 4px; color: #334155; }
+    input, select, textarea {
+      width: 100%; padding: 10px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.95rem; background: #fff;
+    }
+    button {
+      background: var(--primary); color: #fff; border: none; border-radius: 8px;
+      padding: 11px 14px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      width: 100%; margin-top: 12px;
+    }
+    button.secondary { background: #475569; }
+    button.success { background: var(--success); }
+    button.danger { background: var(--danger); padding: 6px 10px; font-size: 0.78rem; width: auto; margin: 0; }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700;
+    }
+    .badge.paid { background: var(--success-bg); color: var(--success); }
+    .badge.unpaid { background: var(--warning-bg); color: var(--warning); }
+    .badge.direct { background: #dbeafe; color: #1e40af; }
+    .badge.shared { background: #f3e8ff; color: #6b21a8; }
+
+    .list-item {
+      border-bottom: 1px solid #e2e8f0; padding: 10px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .list-main { font-weight: 600; font-size: 0.92rem; }
+    .list-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 6px 0 env(safe-area-inset-bottom); z-index: 20;
+    }
+    nav.bottom-nav button {
+      background: none; color: var(--muted); margin: 0; padding: 6px 4px;
+      font-size: 0.72rem; border-radius: 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    nav.bottom-nav button.active { color: var(--primary); font-weight: 700; }
+    @media print {
+      header, nav.bottom-nav, .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #94a3b8; }
+      .tab-content { display: none !important; }
+      .tab-content.print-target { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-brand">
+    <img src="image_44deaedc.jpg" alt="Tia Nita's" />
+    <h1>Tia Nita's Bookkeeper</h1>
+  </div>
+  <select id="taxYearSelect" onchange="renderAll()"></select>
+</header>
+<div class="container">
+  <!-- TAB 1: WEEKLY TUITION & ZELLE INVOICES -->
+  <div id="tab-tuition" class="tab-content active">
+    <div class="card">
+      <h2>Log Weekly Invoice / Zelle Payment</h2>
+      <div class="grid-2">
+        <div>
+          <label>Family / Parent Name</label>
+          <input type="text" id="invFamily" list="familySuggestions" placeholder="e.g., Maria Garcia" />
+          <datalist id="familySuggestions"></datalist>
+        </div>
+        <div>
+          <label>Child Name(s)</label>
+          <input type="text" id="invChild" placeholder="e.g., Leo" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Week Ending / Payment Date</label>
+          <input type="date" id="invDate" />
+        </div>
+        <div>
+          <label>Weekly Amount ($)</label>
+          <input type="number" id="invAmount" step="0.01" placeholder="250.00" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Status</label>
+          <select id="invStatus">
+            <option value="Paid">Paid via Zelle</option>
+            <option value="Unpaid">Unpaid / Pending</option>
+          </select>
+        </div>
+        <div>
+          <label>Zelle Confirmation / Note</label>
+          <input type="text" id="invNote" placeholder="Zelle ref # or memo" />
+        </div>
+      </div>
+      <button onclick="addInvoice()">Save Weekly Tuition Record</button>
+    </div>
+    <div class="card">
+      <h2>Weekly Tuition & Zelle Ledger (<span id="ledgerYearLabel"></span>)</h2>
+      <div id="invoiceList"></div>
+    </div>
+  </div>
+  <!-- TAB 2: EXPENSES -->
+  <div id="tab-expenses" class="tab-content">
+    <div class="card">
+      <h2>Add Daycare Expense</h2>
+      <div class="grid-2">
+        <div>
+          <label>Date</label>
+          <input type="date" id="expDate" />
+        </div>
+        <div>
+          <label>Amount ($)</label>
+          <input type="number" id="expAmount" step="0.01" placeholder="45.50" />
+        </div>
+      </div>
+      <label>Deduction Type (IRS Pub 587)</label>
+      <select id="expType">
+        <option value="Direct">100% Direct Business Expense (Supplies, Food, Toys, Licensing)</option>
+        <option value="Shared">Shared Home Expense (Applies Time-Space %: Utilities, Rent/Interest, Repairs)</option>
+      </select>
+      <div class="grid-2">
+        <div>
+          <label>Category</label>
+          <select id="expCategory">
+            <option>Food & Snacks</option>
+            <option>Toys, Books & Crafts</option>
+            <option>Cleaning & Diapers/Wipes</option>
+            <option>CA Licensing & Insurance</option>
+            <option>Utilities (Gas/Electric/Water/Internet)</option>
+            <option>Mortgage Interest / Rent</option>
+            <option>Home Repairs & Maintenance</option>
+            <option>Equipment & Furniture</option>
+            <option>Other Business Expense</option>
+          </select>
+        </div>
+        <div>
+          <label>Vendor / Description</label>
+          <input type="text" id="expDesc" placeholder="e.g., Costco snacks" />
+        </div>
+      </div>
+      <button onclick="addExpense()">Save Expense</button>
+    </div>
+    <div class="card">
+      <h2>Recorded Expenses (<span id="expYearLabel"></span>)</h2>
+      <div id="expenseList"></div>
+    </div>
+  </div>
+  <!-- TAB 3: MONTHLY & YEARLY REPORTS -->
+  <div id="tab-reports" class="tab-content">
+    <div class="card">
+      <h2>Annual Summary (<span id="repYearLabel"></span>)</h2>
+      <div class="grid-2">
+        <div class="stat-box">
+          <div class="stat-label">Gross Tuition Collected</div>
+          <div class="stat-val" style="color:var(--success)" id="statIncome">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Unpaid Invoices</div>
+          <div class="stat-val" style="color:var(--warning)" id="statUnpaid">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Deductible Expenses</div>
+          <div class="stat-val" style="color:var(--danger)" id="statDeductible">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Est. Net Profit</div>
+          <div class="stat-val" id="statNet">$0.00</div>
+        </div>
+      </div>
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:10px;">
+        Includes 100% of Direct Expenses (<span id="statDirect">$0.00</span>) + <strong id="statTsPct">0%</strong> Time-Space share of Shared Home Expenses (<span id="statSharedRaw">$0.00</span> raw to <span id="statSharedDed">$0.00</span> deductible).
+      </p>
+      <div class="grid-2 no-print">
+        <button class="secondary" onclick="exportCSV()">Export Year CSV</button>
+        <button onclick="printSection('tab-reports')">Print Annual Report</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Month-by-Month Breakdown</h2>
+      <div id="monthlyBreakdown"></div>
+    </div>
+  </div>
+  <!-- TAB 4: PARENT TAX STATEMENTS -->
+  <div id="tab-taxdocs" class="tab-content">
+    <div class="card no-print">
+      <h2>Generate Parent Year-End Tax Statement</h2>
+      <label>Select Family</label>
+      <select id="taxFamilySelect" onchange="renderTaxStatement()"></select>
+      <button onclick="printSection('tab-taxdocs')">Print / Save as PDF for Parent</button>
+    </div>
+    <div class="card" id="taxStatementPreview">
+      <div style="border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:14px;">
+        <h2 style="margin:0; font-size:1.15rem; color:#0f172a;">Annual Child Care Payment & Tax Statement</h2>
+        <div style="font-size:0.85rem; color:#475569;">Tax Year <strong id="stmtYear"></strong> - Provider Information for IRS Form 2441 & CA Form 3506</div>
+      </div>
+      <div class="grid-2" style="margin-bottom:14px; font-size:0.88rem;">
+        <div>
+          <div style="font-weight:700; color:#334155; margin-bottom:4px;">CARE PROVIDER DETAILS (W-10)</div>
+          <div id="stmtBizName"><strong>Tia Nita's Daycare</strong></div>
+          <div id="stmtBizAddress">3213 W Payson Avenue, Visalia, CA 93291</div>
+          <div id="stmtBizPhone">Phone: (661) 496-9569</div>
+          <div style="margin-top:4px;"><strong>Provider TIN / EIN / SSN:</strong> <span id="stmtBizTin">[Set in Settings]</span></div>
+          <div><strong>CA License #:</strong> <span id="stmtBizLicense">545621213</span></div>
+        </div>
+        <div>
+          <div style="font-weight:700; color:#334155; margin-bottom:4px;">PARENT / PAYER DETAILS</div>
+          <div><strong>Parent/Guardian:</strong> <span id="stmtParentName">-</span></div>
+          <div><strong>Child(ren) Cared For:</strong> <span id="stmtChildName">-</span></div>
+          <div style="margin-top:8px; padding:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px;">
+            <div style="font-size:0.75rem; color:#64748b;">TOTAL PAID IN TAX YEAR</div>
+            <div style="font-size:1.3rem; font-weight:700; color:#0f172a;" id="stmtTotalPaid">$0.00</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-weight:700; font-size:0.85rem; margin-bottom:6px;">Itemized Zelle / Tuition Payments Received</div>
+      <div id="stmtPaymentRows" style="font-size:0.84rem;"></div>
+      <p style="font-size:0.75rem; color:#64748b; margin-top:16px; border-top:1px solid #e2e8f0; padding-top:8px;">
+        I certify that the above information is accurate and reflects total child care payments received during the calendar year shown above. Retain this statement for your federal (IRS Form 2441) and California (FTB Form 3506) Child and Dependent Care Expenses tax records.
+      </p>
+    </div>
+  </div>
+  <!-- TAB 5: SETTINGS & SYNC -->
+  <div id="tab-settings" class="tab-content">
+    <div class="card">
+      <h2>California / IRS Time-Space % Calculator</h2>
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:0;">
+        Calculates your business-use percentage of shared home expenses per IRS Pub 587 (8,760 total hours in a standard year).
+      </p>
+      <div class="grid-2">
+        <div>
+          <label>Daycare Area (Sq. Ft.)</label>
+          <input type="number" id="tsDaycareSqFt" placeholder="1200" oninput="calcTimeSpace()" />
+        </div>
+        <div>
+          <label>Total Home Area (Sq. Ft.)</label>
+          <input type="number" id="tsTotalSqFt" placeholder="2000" oninput="calcTimeSpace()" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Operating Hours / Week</label>
+          <input type="number" id="tsOpenHours" value="52.5" oninput="calcTimeSpace()" />
+        </div>
+        <div>
+          <label>Prep & Cleaning Hours / Week</label>
+          <input type="number" id="tsPrepHours" placeholder="10" oninput="calcTimeSpace()" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Weeks Open Per Year</label>
+          <input type="number" id="tsWeeks" value="50" oninput="calcTimeSpace()" />
+        </div>
+        <div class="stat-box" style="margin-top:10px;">
+          <div class="stat-label">Time-Space %</div>
+          <div class="stat-val" style="color:var(--primary)" id="tsResultDisplay">0.00%</div>
+        </div>
+      </div>
+      <button onclick="saveSettings()">Save Time-Space & Provider Info</button>
+    </div>
+    <div class="card">
+      <h2>Provider Info (Appears on Parent Tax Docs)</h2>
+      <label>Daycare Business Name</label>
+      <input type="text" id="setBizName" value="Tia Nita's Daycare" />
+      <label>Street Address, City, CA, ZIP</label>
+      <input type="text" id="setBizAddress" value="3213 W Payson Avenue, Visalia, CA 93291" />
+      <div class="grid-2">
+        <div>
+          <label>Phone Number</label>
+          <input type="text" id="setBizPhone" value="(661) 496-9569" />
+        </div>
+        <div>
+          <label>EIN or SSN (for W-10)</label>
+          <input type="text" id="setBizTin" placeholder="XX-XXXXXXX" />
+        </div>
+      </div>
+      <label>CA Facility License #</label>
+      <input type="text" id="setBizLicense" value="545621213" />
+      <button onclick="saveSettings()">Save Provider Details</button>
+    </div>
+    <div class="card">
+      <h2>Share / Sync Between Phones</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
+        Export a backup file and send it via text/AirDrop/Drive to sync your Android and iPhone.
+      </p>
+      <div class="grid-2">
+        <button class="success" onclick="exportJSON()">Export / Share Data</button>
+        <button class="secondary" onclick="document.getElementById('importFile').click()">Import Data File</button>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+    </div>
+  </div>
+</div>
+<nav class="bottom-nav">
+  <button class="active" onclick="switchTab('tab-tuition', this)">Tuition</button>
+  <button onclick="switchTab('tab-expenses', this)">Expenses</button>
+  <button onclick="switchTab('tab-reports', this)">Reports</button>
+  <button onclick="switchTab('tab-taxdocs', this)">Tax Docs</button>
+  <button onclick="switchTab('tab-settings', this)">Settings</button>
+</nav>
+<script>
+  const STORAGE_KEY = 'tia_nitas_daycare_v1';
+  let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+    invoices: [],
+    expenses: [],
+    settings: {
+      daycareSqFt: 0, totalSqFt: 0, openHours: 52.5, prepHours: 0, weeks: 50, timeSpacePct: 0,
+      bizName: "Tia Nita's Daycare",
+      bizAddress: '3213 W Payson Avenue, Visalia, CA 93291',
+      bizPhone: '(661) 496-9569',
+      bizTin: '',
+      bizLicense: '545621213'
+    }
+  };
+  function persist() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  }
+  function init() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('invDate').value = today;
+    document.getElementById('expDate').value = today;
+    const yearSelect = document.getElementById('taxYearSelect');
+    yearSelect.innerHTML = '';
+    const currentYear = new Date().getFullYear();
+    for (let y = currentYear + 1; y >= currentYear - 3; y--) {
+      const opt = document.createElement('option');
+      opt.value = y; opt.textContent = y;
+      if (y === currentYear) opt.selected = true;
+      yearSelect.appendChild(opt);
+    }
+    const s = appData.settings;
+    document.getElementById('tsDaycareSqFt').value = s.daycareSqFt || '';
+    document.getElementById('tsTotalSqFt').value = s.totalSqFt || '';
+    document.getElementById('tsOpenHours').value = s.openHours || 52.5;
+    document.getElementById('tsPrepHours').value = s.prepHours || '';
+    document.getElementById('tsWeeks').value = s.weeks || 50;
+    document.getElementById('setBizName').value = s.bizName || "Tia Nita's Daycare";
+    document.getElementById('setBizAddress').value = s.bizAddress || '3213 W Payson Avenue, Visalia, CA 93291';
+    document.getElementById('setBizPhone').value = s.bizPhone || '(661) 496-9569';
+    document.getElementById('setBizTin').value = s.bizTin || '';
+    document.getElementById('setBizLicense').value = s.bizLicense || '545621213';
+    calcTimeSpace();
+    renderAll();
+  }
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('nav.bottom-nav button').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    renderAll();
+  }
+  function calcTimeSpace() {
+    const dSq = parseFloat(document.getElementById('tsDaycareSqFt').value) || 0;
+    const tSq = parseFloat(document.getElementById('tsTotalSqFt').value) || 0;
+    const openH = parseFloat(document.getElementById('tsOpenHours').value) || 0;
+    const prepH = parseFloat(document.getElementById('tsPrepHours').value) || 0;
+    const wks = parseFloat(document.getElementById('tsWeeks').value) || 0;
+    if (dSq > 0 && tSq > 0) {
+      const spacePct = Math.min(dSq / tSq, 1);
+      const timePct = Math.min(((openH + prepH) * wks) / 8760, 1);
+      const ts = +(spacePct * timePct * 100).toFixed(2);
+      document.getElementById('tsResultDisplay').textContent = ts + '%';
+      return ts;
+    }
+    document.getElementById('tsResultDisplay').textContent = '0.00%';
+    return 0;
+  }
+  function saveSettings() {
+    appData.settings = {
+      daycareSqFt: parseFloat(document.getElementById('tsDaycareSqFt').value) || 0,
+      totalSqFt: parseFloat(document.getElementById('tsTotalSqFt').value) || 0,
+      openHours: parseFloat(document.getElementById('tsOpenHours').value) || 0,
+      prepHours: parseFloat(document.getElementById('tsPrepHours').value) || 0,
+      weeks: parseFloat(document.getElementById('tsWeeks').value) || 50,
+      timeSpacePct: calcTimeSpace(),
+      bizName: document.getElementById('setBizName').value.trim(),
+      bizAddress: document.getElementById('setBizAddress').value.trim(),
+      bizPhone: document.getElementById('setBizPhone').value.trim(),
+      bizTin: document.getElementById('setBizTin').value.trim(),
+      bizLicense: document.getElementById('setBizLicense').value.trim()
+    };
+    persist();
+    renderAll();
+    alert('Settings saved!');
+  }
+  function addInvoice() {
+    const family = document.getElementById('invFamily').value.trim();
+    const child = document.getElementById('invChild').value.trim();
+    const date = document.getElementById('invDate').value;
+    const amount = parseFloat(document.getElementById('invAmount').value);
+    const status = document.getElementById('invStatus').value;
+    const note = document.getElementById('invNote').value.trim();
+    if (!family || !date || isNaN(amount) || amount <= 0) {
+      alert('Please enter Family Name, Date, and Amount.');
+      return;
+    }
+    appData.invoices.push({ id: Date.now(), family, child, date, amount, status, note });
+    persist();
+    document.getElementById('invAmount').value = '';
+    document.getElementById('invNote').value = '';
+    renderAll();
+  }
+  function togglePaid(id) {
+    const item = appData.invoices.find(i => i.id === id);
+    if (item) {
+      item.status = item.status === 'Paid' ? 'Unpaid' : 'Paid';
+      persist();
+      renderAll();
+    }
+  }
+  function deleteItem(type, id) {
+    if (!confirm('Delete this record?')) return;
+    appData[type] = appData[type].filter(i => i.id !== id);
+    persist();
+    renderAll();
+  }
+  function addExpense() {
+    const date = document.getElementById('expDate').value;
+    const amount = parseFloat(document.getElementById('expAmount').value);
+    const type = document.getElementById('expType').value;
+    const category = document.getElementById('expCategory').value;
+    const desc = document.getElementById('expDesc').value.trim();
+    if (!date || isNaN(amount) || amount <= 0) {
+      alert('Please enter Date and Amount.');
+      return;
+    }
+    appData.expenses.push({ id: Date.now(), date, amount, type, category, desc });
+    persist();
+    document.getElementById('expAmount').value = '';
+    document.getElementById('expDesc').value = '';
+    renderAll();
+  }
+  function fmt(num) {
+    return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function renderAll() {
+    const year = document.getElementById('taxYearSelect').value;
+    document.getElementById('ledgerYearLabel').textContent = year;
+    document.getElementById('expYearLabel').textContent = year;
+    document.getElementById('repYearLabel').textContent = year;
+    const yearInvoices = appData.invoices
+      .filter(i => i.date.startsWith(year))
+      .sort((a, b) => b.date.localeCompare(a.date));
+    const yearExpenses = appData.expenses
+      .filter(e => e.date.startsWith(year))
+      .sort((a, b) => b.date.localeCompare(a.date));
+    const families = [...new Set(appData.invoices.map(i => i.family))].sort();
+    document.getElementById('familySuggestions').innerHTML = families.map(f => '<option value="' + f + '">').join('');
+    const taxFamSel = document.getElementById('taxFamilySelect');
+    const prevFam = taxFamSel.value;
+    taxFamSel.innerHTML = families.length
+      ? families.map(f => '<option value="' + f + '"' + (f === prevFam ? ' selected' : '') + '>' + f + '</option>').join('')
+      : '<option value="">No families recorded yet</option>';
+    const invContainer = document.getElementById('invoiceList');
+    invContainer.innerHTML = yearInvoices.length ? yearInvoices.map(i =>
+      '<div class="list-item"><div><div class="list-main">' + i.family + (i.child ? ' (' + i.child + ')' : '') + ' - ' + fmt(i.amount) +
+      '</div><div class="list-sub">' + i.date + (i.note ? ' | Zelle: ' + i.note : '') +
+      '</div></div><div style="display:flex; gap:6px; align-items:center;"><span class="badge ' +
+      (i.status === 'Paid' ? 'paid' : 'unpaid') + '" style="cursor:pointer" onclick="togglePaid(' + i.id + ')">' + i.status +
+      '</span><button class="danger" onclick="deleteItem(\'invoices\', ' + i.id + ')">X</button></div></div>'
+    ).join('') : '<p style="color:var(--muted); font-size:0.85rem;">No tuition records for ' + year + '.</p>';
+    const expContainer = document.getElementById('expenseList');
+    expContainer.innerHTML = yearExpenses.length ? yearExpenses.map(e =>
+      '<div class="list-item"><div><div class="list-main">' + e.category + ' - ' + fmt(e.amount) +
+      '</div><div class="list-sub">' + e.date + (e.desc ? ' | ' + e.desc : '') +
+      '</div><span class="badge ' + (e.type === 'Direct' ? 'direct' : 'shared') + '">' +
+      (e.type === 'Direct' ? '100% Direct' : 'Shared Home (TS%)') +
+      '</span></div><button class="danger" onclick="deleteItem(\'expenses\', ' + e.id + ')">X</button></div>'
+    ).join('') : '<p style="color:var(--muted); font-size:0.85rem;">No expenses recorded for ' + year + '.</p>';
+    const tsRate = (appData.settings.timeSpacePct || 0) / 100;
+    const paidIncome = yearInvoices.filter(i => i.status === 'Paid').reduce((s, i) => s + i.amount, 0);
+    const unpaidIncome = yearInvoices.filter(i => i.status !== 'Paid').reduce((s, i) => s + i.amount, 0);
+    const directExp = yearExpenses.filter(e => e.type === 'Direct').reduce((s, e) => s + e.amount, 0);
+    const sharedRaw = yearExpenses.filter(e => e.type === 'Shared').reduce((s, e) => s + e.amount, 0);
+    const sharedDed = sharedRaw * tsRate;
+    const totalDed = directExp + sharedDed;
+    document.getElementById('statIncome').textContent = fmt(paidIncome);
+    document.getElementById('statUnpaid').textContent = fmt(unpaidIncome);
+    document.getElementById('statDeductible').textContent = fmt(totalDed);
+    document.getElementById('statNet').textContent = fmt(paidIncome - totalDed);
+    document.getElementById('statDirect').textContent = fmt(directExp);
+    document.getElementById('statTsPct').textContent = (appData.settings.timeSpacePct || 0) + '%';
+    document.getElementById('statSharedRaw').textContent = fmt(sharedRaw);
+    document.getElementById('statSharedDed').textContent = fmt(sharedDed);
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    document.getElementById('monthlyBreakdown').innerHTML = months.map((m, idx) => {
+      const mm = String(idx + 1).padStart(2, '0');
+      const prefix = year + '-' + mm;
+      const mInc = yearInvoices.filter(i => i.date.startsWith(prefix) && i.status === 'Paid').reduce((s, i) => s + i.amount, 0);
+      const mDir = yearExpenses.filter(e => e.date.startsWith(prefix) && e.type === 'Direct').reduce((s, e) => s + e.amount, 0);
+      const mShr = yearExpenses.filter(e => e.date.startsWith(prefix) && e.type === 'Shared').reduce((s, e) => s + e.amount, 0) * tsRate;
+      const mExp = mDir + mShr;
+      return '<div class="list-item"><div class="list-main">' + m + ' ' + year +
+        '</div><div style="text-align:right; font-size:0.82rem;"><span style="color:var(--success)">+' + fmt(mInc) +
+        '</span> | <span style="color:var(--danger)">-' + fmt(mExp) +
+        '</span> | <strong>Net: ' + fmt(mInc - mExp) + '</strong></div></div>';
+    }).join('');
+    renderTaxStatement();
+  }
+  function renderTaxStatement() {
+    const year = document.getElementById('taxYearSelect').value;
+    const fam = document.getElementById('taxFamilySelect').value;
+    const s = appData.settings;
+    document.getElementById('stmtYear').textContent = year;
+    document.getElementById('stmtBizName').innerHTML = '<strong>' + (s.bizName || "Tia Nita's Daycare") + '</strong>';
+    document.getElementById('stmtBizAddress').textContent = s.bizAddress || '3213 W Payson Avenue, Visalia, CA 93291';
+    document.getElementById('stmtBizPhone').textContent = s.bizPhone ? 'Phone: ' + s.bizPhone : '';
+    document.getElementById('stmtBizTin').textContent = s.bizTin || '[Set EIN/SSN in Settings]';
+    document.getElementById('stmtBizLicense').textContent = s.bizLicense || '545621213';
+    const famPayments = appData.invoices
+      .filter(i => i.date.startsWith(year) && i.family === fam && i.status === 'Paid')
+      .sort((a, b) => a.date.localeCompare(b.date));
+    const children = [...new Set(famPayments.map(p => p.child).filter(Boolean))].join(', ');
+    const totalPaid = famPayments.reduce((sum, p) => sum + p.amount, 0);
+    document.getElementById('stmtParentName').textContent = fam || '-';
+    document.getElementById('stmtChildName').textContent = children || '-';
+    document.getElementById('stmtTotalPaid').textContent = fmt(totalPaid);
+    document.getElementById('stmtPaymentRows').innerHTML = famPayments.length
+      ? famPayments.map(p => '<div class="list-item" style="padding:5px 0;"><span>' + p.date + (p.note ? ' (Zelle: ' + p.note + ')' : '') + '</span><strong>' + fmt(p.amount) + '</strong></div>').join('')
+      : '<p style="color:var(--muted);">No paid Zelle invoices found for this family in ' + year + '.</p>';
+  }
+  function printSection(tabId) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('print-target'));
+    document.getElementById(tabId).classList.add('print-target');
+    window.print();
+  }
+  function exportCSV() {
+    const year = document.getElementById('taxYearSelect').value;
+    let csv = 'Type,Date,Family_or_Category,Child_or_Description,Status_or_DeductionType,Amount\n';
+    appData.invoices.filter(i => i.date.startsWith(year)).forEach(i => {
+      csv += 'Tuition,' + i.date + ',"' + i.family + '","' + (i.child || '') + ' (' + (i.note || '') + ')",' + i.status + ',' + i.amount + '\n';
+    });
+    appData.expenses.filter(e => e.date.startsWith(year)).forEach(e => {
+      csv += 'Expense,' + e.date + ',"' + e.category + '","' + (e.desc || '') + '",' + e.type + ',' + e.amount + '\n';
+    });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'tia-nitas-bookkeeper-' + year + '.csv';
+    a.click();
+  }
+  function exportJSON() {
+    const dataStr = JSON.stringify(appData, null, 2);
+    const fileName = 'tia-nitas-sync-' + new Date().toISOString().split('T')[0] + '.json';
+    const file = new File([dataStr], fileName, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: "Tia Nita's Daycare Sync File" }).catch(() => {});
+    } else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(file);
+      a.download = fileName;
+      a.click();
+    }
+  }
+  function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (imported.invoices && imported.expenses) {
+          appData = imported;
+          persist();
+          init();
+          alert('Data synced successfully!');
+        } else {
+          alert('Invalid backup file.');
+        }
+      } catch (err) {
+        alert('Error reading file.');
+      }
+    };
+    reader.readAsText(file);
+  }
+  init();
+</script>
+</body>
+</html>
