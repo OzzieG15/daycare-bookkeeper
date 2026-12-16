@@ -380,7 +380,7 @@
     const yearSelect = document.getElementById('taxYearSelect');
     yearSelect.innerHTML = '';
     const currentYear = new Date().getFullYear();
-    for (let y = currentYear + 1; y >= currentYear - 3; y--) {
+    for (let y = currentYear + 10; y >= 2026; y--) {
       const opt = document.createElement('option');
       opt.value = y; opt.textContent = y;
       if (y === currentYear) opt.selected = true;
